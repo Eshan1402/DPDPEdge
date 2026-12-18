@@ -12,7 +12,8 @@ export function createApp() {
   // Trust X-Forwarded-For only when a real proxy sits in front (TRUST_PROXY = number of hops).
   // Trusting it without one lets anyone fake their IP and bypass the rate limit.
   app.set("trust proxy", Number(process.env.TRUST_PROXY) || false);
-  app.use(helmet());
+  // No upgrade-insecure-requests: it blanks the site when served over plain HTTP (e.g. http://IP:8080). Assets are same-origin, so HTTPS sites lose nothing.
+  app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
   app.use(express.json({ limit: "10kb" }));
 
   app.get("/api/health", (_req, res) => res.json({ ok: true, db: mongoose.connection.readyState === 1 }));
