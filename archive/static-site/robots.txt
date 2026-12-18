@@ -1,0 +1,6 @@
+# TODO: replace the domain if the site lives elsewhere
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://www.dpdpedge.com/sitemap.xml
