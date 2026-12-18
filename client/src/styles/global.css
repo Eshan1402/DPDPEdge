@@ -104,7 +104,10 @@ i > svg { display: block; }
 .strip__link { color: var(--gold); font-weight: 500; }
 .strip__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.header { position: sticky; top: 0; z-index: 50; background: rgb(11 22 48 / .86); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid var(--line); }
+.header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); }
+/* The frosted glass sits on its own layer: backdrop-filter on .header itself would make it the containing block of the
+   fixed mobile menu, squeezing the menu to the header's height (only the first link showed on phones). */
+.header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(11 22 48 / .86); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
 .header__inner { height: var(--header-h); display: flex; align-items: center; gap: 20px; }
 .header__nav { display: flex; gap: 2px; margin-left: auto; }
 .header .wrap { max-width: 1400px; }
